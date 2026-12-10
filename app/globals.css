@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f8f5ec;
+  --ink: #262b21;
+  --muted: #52574b;
+  --line: #dcd9cd;
+  --green: #263d30;
+  --rust: #a93e28;
+  --serif: Georgia, "Times New Roman", serif;
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.5 Arial, Helvetica, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button:not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+.shell { width: min(1120px, calc(100% - 72px)); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-content, nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.header-content { min-height: 78px; }
+.brand { display: flex; align-items: center; gap: 5px; font-size: 25px; font-weight: 800; letter-spacing: -.075em; }
+.brand span { color: var(--rust); }
+.brand span:first-child { margin-right: 5px; }
+.nav-link, .secondary, .button { font-size: .9rem; font-weight: 700; }
+.secondary, .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 18px; border-radius: 7px; }
+.secondary { border: 1px solid var(--line); background: transparent; }
+.secondary:hover { background: #ece8db; }
+.button { background: var(--green); color: #fffef7; min-height: 49px; }
+.button:hover { background: #192c21; }
+.button:disabled { cursor: wait; opacity: .72; }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(28px, 7vw, 94px); padding-block: 62px 53px; }
+.eyebrow { color: var(--rust); font-size: .73rem; font-weight: 800; letter-spacing: .13em; margin: 0 0 13px; }
+.hero-label { display: flex; align-items: center; gap: 10px; }
+.hero-label::before { content: ""; height: 1px; width: 25px; background: currentColor; }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.065em; }
+h1 { font-size: clamp(52px, 7.2vw, 102px); line-height: .95; }
+h1 em { display: block; color: var(--rust); font-weight: 400; }
+.hero-description { margin: 25px 0; max-width: 360px; color: var(--muted); font-size: 1.06rem; }
+.hero-note { color: var(--muted); font-size: .82rem; margin-top: 12px; }
+.hero-figure { background: #eee9dc; padding: 13px; border: 1px solid var(--line); border-radius: 13px; transform: rotate(2deg); }
+.poster { aspect-ratio: 1; position: relative; overflow: hidden; border-radius: 7px; color: white; background: linear-gradient(180deg, #130e08b0, transparent 30%, transparent 48%, #1a100aee 93%), #292019 url("/campaign-burger.jpg") center / cover no-repeat; }
+.poster-brand { position: absolute; top: 6%; left: 6%; font-size: .85rem; font-weight: 800; letter-spacing: .18em; }
+.poster-offer { position: absolute; left: 6%; bottom: 6%; display: grid; font-family: var(--serif); font-size: clamp(36px, 5vw, 72px); font-style: italic; letter-spacing: -.055em; line-height: .91; }
+.poster-offer span { color: #ff9d73; }
+figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 10px 2px 0; font-weight: 700; font-size: .79rem; }
+figcaption span { color: var(--muted); font-weight: 400; }
+.how { display: grid; grid-template-columns: 1fr 2fr; gap: 35px; padding-block: 40px; border-block: 1px solid var(--line); }
+h2 { font-size: clamp(36px, 5vw, 58px); line-height: 1; }
+.how h2 { font-size: clamp(29px, 3.5vw, 43px); }
+.how ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 0; list-style: none; }
+.how li { display: grid; align-content: start; gap: 5px; padding-left: 14px; border-left: 1px solid var(--line); }
+.how li span, .builder-heading > p:last-child, .checkout p { color: var(--muted); }
+.how li span { font-size: .9rem; }
+.builder { margin-block: 68px; padding: clamp(22px, 5vw, 55px); background: #fffcf4; border: 1px solid var(--line); border-radius: 15px; scroll-margin-top: 20px; }
+.builder-heading > p:last-child { margin-top: 12px; }
+.campaign-form, .checkout { display: grid; gap: 16px; max-width: 590px; margin-top: 23px; }
+.campaign-form label { display: grid; gap: 6px; font-size: .9rem; font-weight: 700; }
+.campaign-form input, select { min-height: 44px; color: var(--ink); background: #fffdf8; padding: 9px 11px; border: 1px solid #bbb9ae; border-radius: 6px; width: 100%; }
+.campaign-form input[type=color] { padding: 4px 7px; }
+.form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.example-button { justify-self: start; color: var(--rust); text-decoration: underline; text-underline-offset: 4px; font-size: .88rem; font-weight: 700; }
+.checkout h3, .delivery h3 { font-size: 1.25rem; font-weight: 750; }
+.checkout img { border: 1px solid var(--line); border-radius: 8px; background: white; }
+.order-status { justify-self: start; color: var(--green); background: #e6edde; border-radius: 6px; padding: 5px 9px; font-size: .85rem; font-weight: 700; }
+.progress { height: 7px; background: #e6edde; border-radius: 9px; overflow: hidden; }
+.progress span { display: block; width: 40%; height: 100%; background: var(--green); animation: progress 1.6s ease-in-out infinite alternate; }
+@keyframes progress { to { transform: translateX(150%); } }
+.delivery { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; margin-top: 23px; }
+.delivery-image { width: 100%; height: auto; margin-block: 12px; border-radius: 9px; }
+.delivery-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.delivery-copy pre { background: var(--paper); white-space: pre-wrap; overflow-wrap: anywhere; padding: 15px; border-radius: 8px; font: inherit; margin-top: 10px; }
+.form-error { margin-top: 17px; color: #972e20; font-weight: 700; }
+@media (max-width: 740px) {
+  .shell { width: calc(100% - 36px); }
+  .nav-link { display: none; }
+  .hero { grid-template-columns: 1fr; padding-block: 45px 35px; }
+  .hero-figure { transform: none; width: min(100%, 460px); }
+  .poster-offer { font-size: clamp(39px, 10vw, 72px); }
+  .how, .delivery { grid-template-columns: 1fr; gap: 20px; }
+  .how ol { grid-template-columns: 1fr; gap: 16px; }
+  .builder { margin-block: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .progress span { animation: none; }
+}
